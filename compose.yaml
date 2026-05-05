@@ -1,0 +1,18 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: kian_coffee
+      POSTGRES_USER: kian_coffee
+      POSTGRES_PASSWORD: kian_coffee
+    ports:
+      - "55432:5432"
+    volumes:
+      - ./compose/postgres-init.sql:/docker-entrypoint-initdb.d/00-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kian_coffee -d kian_coffee"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+    labels:
+      org.springframework.boot.service-connection: postgres

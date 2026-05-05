@@ -1,0 +1,85 @@
+plugins {
+  id 'java'
+  id 'org.springframework.boot' version '3.5.5'
+  id 'io.spring.dependency-management' version '1.1.6'
+}
+
+group = 'sh.kian'
+version = '0.0.1-SNAPSHOT'
+
+java {
+  toolchain {
+    languageVersion = JavaLanguageVersion.of(21)
+  }
+}
+
+repositories {
+  mavenCentral()
+}
+
+ext {
+  commonmarkVersion = '0.24.0'
+  owaspSanitizerVersion = '20240325.1'
+  sentryVersion = '7.18.0'
+}
+
+dependencies {
+  implementation 'org.springframework.boot:spring-boot-starter-web'
+  implementation 'org.springframework.boot:spring-boot-starter-actuator'
+  implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+  implementation 'org.springframework.boot:spring-boot-starter-security'
+  implementation 'org.springframework.boot:spring-boot-starter-oauth2-resource-server'
+  implementation 'org.springframework.boot:spring-boot-starter-cache'
+  implementation 'org.springframework.boot:spring-boot-starter-validation'
+
+  developmentOnly 'org.springframework.boot:spring-boot-docker-compose'
+  testImplementation 'org.springframework.boot:spring-boot-docker-compose'
+
+  implementation 'com.github.ben-manes.caffeine:caffeine'
+  implementation 'org.flywaydb:flyway-core'
+  implementation 'org.flywaydb:flyway-database-postgresql'
+  runtimeOnly   'org.postgresql:postgresql'
+
+  implementation "org.commonmark:commonmark:${commonmarkVersion}"
+  implementation "org.commonmark:commonmark-ext-gfm-tables:${commonmarkVersion}"
+  implementation "org.commonmark:commonmark-ext-gfm-strikethrough:${commonmarkVersion}"
+  implementation "org.commonmark:commonmark-ext-autolink:${commonmarkVersion}"
+  implementation "org.commonmark:commonmark-ext-footnotes:${commonmarkVersion}"
+  implementation "org.commonmark:commonmark-ext-heading-anchor:${commonmarkVersion}"
+  implementation "org.commonmark:commonmark-ext-task-list-items:${commonmarkVersion}"
+
+  implementation "com.googlecode.owasp-java-html-sanitizer:owasp-java-html-sanitizer:${owaspSanitizerVersion}"
+
+  implementation "io.sentry:sentry-spring-boot-starter-jakarta:${sentryVersion}"
+
+  annotationProcessor 'org.springframework.boot:spring-boot-configuration-processor'
+
+  testImplementation 'org.springframework.boot:spring-boot-starter-test'
+  testImplementation 'org.springframework.security:spring-security-test'
+  testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test') {
+  useJUnitPlatform {
+    excludeTags 'integration'
+  }
+}
+
+tasks.register('integrationTest', Test) {
+  description = 'Runs Testcontainers-backed integration tests'
+  group = 'verification'
+  useJUnitPlatform {
+    includeTags 'integration'
+  }
+  testClassesDirs = sourceSets.test.output.classesDirs
+  classpath = sourceSets.test.runtimeClasspath
+  shouldRunAfter tasks.named('test')
+}
+
+tasks.named('check') {
+  dependsOn 'integrationTest'
+}
+
+bootJar {
+  archiveFileName = 'app.jar'
+}

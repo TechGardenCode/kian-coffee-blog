@@ -1,0 +1,15 @@
+package sh.kian.blog.post.dto;
+
+import jakarta.validation.constraints.Size;
+
+import java.util.List;
+import java.util.UUID;
+
+public record UpdatePostDto(
+    @Size(max = 200) String title,
+    @Size(max = 200) String slug,
+    @Size(max = 500) String description,
+    String bodyMd,
+    List<String> tags,
+    UUID coverImageId
+) {}
