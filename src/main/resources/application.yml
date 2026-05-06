@@ -22,7 +22,7 @@ spring:
     oauth2:
       resourceserver:
         jwt:
-          issuer-uri: ${KEYCLOAK_ISSUER_URI:https://sso.dev.kian.sh/realms/kian-coffee}
+          issuer-uri: ${KEYCLOAK_ISSUER_URI:https://sso.dev.techgarden.gg/realms/kian-coffee}
   cache:
     type: caffeine
     cache-names: post, posts-list, feed
@@ -46,7 +46,7 @@ blog:
     max-bytes: 5242880
     accepted-mime: image/png,image/jpeg,image/webp,image/gif,image/avif
   cors:
-    allowed-origins: ${CORS_ORIGINS:https://kian.sh,https://dev.kian.sh,http://localhost:4200}
+    allowed-origins: ${CORS_ORIGINS:https://kian.coffee,https://dev.kian.coffee,http://localhost:4200}
 
 management:
   endpoints:

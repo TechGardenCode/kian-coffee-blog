@@ -12,8 +12,8 @@ public class RssController {
     return """
         <?xml version="1.0" encoding="UTF-8"?>
         <rss version="2.0"><channel>
-          <title>kian.sh blog</title>
-          <link>https://kian.sh/blog</link>
+          <title>kian.coffee blog</title>
+          <link>https://kian.coffee/blog</link>
           <description>Notes on infrastructure, design, and code.</description>
         </channel></rss>
         """;
@@ -24,8 +24,8 @@ public class RssController {
     return """
         <?xml version="1.0" encoding="UTF-8"?>
         <feed xmlns="http://www.w3.org/2005/Atom">
-          <title>kian.sh blog</title>
-          <id>https://kian.sh/blog</id>
+          <title>kian.coffee blog</title>
+          <id>https://kian.coffee/blog</id>
         </feed>
         """;
   }
