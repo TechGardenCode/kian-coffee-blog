@@ -40,6 +40,11 @@ dependencies {
   implementation 'org.flywaydb:flyway-database-postgresql'
   runtimeOnly   'org.postgresql:postgresql'
 
+  // Required for Spring Boot Actuator's /actuator/prometheus endpoint.
+  // Without this on the classpath, the endpoint returns 404 even when
+  // listed in management.endpoints.web.exposure.include.
+  runtimeOnly   'io.micrometer:micrometer-registry-prometheus'
+
   implementation "org.commonmark:commonmark:${commonmarkVersion}"
   implementation "org.commonmark:commonmark-ext-gfm-tables:${commonmarkVersion}"
   implementation "org.commonmark:commonmark-ext-gfm-strikethrough:${commonmarkVersion}"
