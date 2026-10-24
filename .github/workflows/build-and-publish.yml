@@ -88,10 +88,11 @@ jobs:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
-      - name: Dispatch image-tag update to homelab
-        uses: peter-evans/repository-dispatch@v4
+      - name: Nudge homelab writer
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: peter-evans/repository-dispatch@28959ce8df70de7be546dd1250a005dd32156697 # v4.0.1
         with:
-          token: ${{ secrets.HOMELAB_PAT }}
-          repository: techgardencode/homelab
+          token: ${{ secrets.HOMELAB_DISPATCH_TOKEN }}
+          repository: TechGardenCode/homelab
           event-type: update-image
-          client-payload: '{"app": "kian-coffee-blog", "tag": "${{ github.sha }}", "env": "dev"}'
+          client-payload: '{"app": "kian-coffee-blog"}'
