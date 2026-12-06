@@ -64,12 +64,6 @@ management:
     readinessstate:
       enabled: true
 
-sentry:
-  dsn: ${SENTRY_DSN:}
-  environment: ${SENTRY_ENVIRONMENT:dev}
-  traces-sample-rate: 0.1
-  send-default-pii: false
-
 logging:
   level:
     root: INFO

@@ -20,7 +20,6 @@ repositories {
 ext {
   commonmarkVersion = '0.24.0'
   owaspSanitizerVersion = '20240325.1'
-  sentryVersion = '7.18.0'
 }
 
 dependencies {
@@ -54,8 +53,6 @@ dependencies {
   implementation "org.commonmark:commonmark-ext-task-list-items:${commonmarkVersion}"
 
   implementation "com.googlecode.owasp-java-html-sanitizer:owasp-java-html-sanitizer:${owaspSanitizerVersion}"
-
-  implementation "io.sentry:sentry-spring-boot-starter-jakarta:${sentryVersion}"
 
   annotationProcessor 'org.springframework.boot:spring-boot-configuration-processor'
 
